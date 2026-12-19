@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動画・配信 - VAE Official</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=291e2ce0d5">
+  <!-- videos.js doesn't fetch this until DOMContentLoaded; starting the
+       download in parallel with CSS/JS parsing shaves off the wait -->
+  <link rel="preload" href="data/videos.json" as="fetch" crossorigin>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img class="site-logo-img" src="assets/img/logo.png" alt="Vapour Aeon"></a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="videos.html">動画・配信</a>
+      <a href="contents.html">他コンテンツ</a>
+      <a href="profile.html">プロフィール</a>
+      <a href="guidelines.html">ガイドライン</a>
+      <a href="dict/index.html">辞書</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="page-header" data-show-updated>
+    <p class="page-kicker">Videos &amp; Streams</p>
+    <h1 class="page-heading">動画・配信</h1>
+    <p class="page-lead">YouTubeに投稿されたすべてのコンテンツ</p>
+  </div>
+
+  <!-- モード切り替えタブ -->
+  <div class="tabs">
+    <button class="tab-btn mode-tab active" data-mode="search">カテゴリ・検索</button>
+    <button class="tab-btn mode-tab" data-mode="series">シリーズ</button>
+    <button class="tab-btn mode-tab" data-mode="calendar">カレンダー</button>
+  </div>
+
+  <!-- カレンダービュー -->
+  <div id="view-calendar" class="hidden">
+    <div class="cal-nav">
+      <button class="btn btn-ghost" id="cal-first" title="2020年12月（最初）" style="padding:0.35rem 0.5rem;font-size:0.8rem;">|◀</button>
+      <button class="btn btn-ghost" id="cal-prev-year" title="1年前" style="padding:0.35rem 0.5rem;font-size:0.8rem;">◀◀</button>
+      <button class="btn btn-ghost" id="cal-prev">◀</button>
+      <span class="cal-nav-month" id="cal-month-label"></span>
+      <button class="btn btn-ghost" id="cal-next">▶</button>
+      <button class="btn btn-ghost" id="cal-next-year" title="1年後" style="padding:0.35rem 0.5rem;font-size:0.8rem;">▶▶</button>
+      <button class="btn btn-ghost" id="cal-last" title="現在の月" style="padding:0.35rem 0.5rem;font-size:0.8rem;">▶|</button>
+    </div>
+    <div class="cal-header">
+      <div class="cal-day-name">日</div><div class="cal-day-name">月</div>
+      <div class="cal-day-name">火</div><div class="cal-day-name">水</div>
+      <div class="cal-day-name">木</div><div class="cal-day-name">金</div>
+      <div class="cal-day-name">土</div>
+    </div>
+    <div class="calendar-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- シリーズビュー -->
+  <div id="view-series" class="hidden">
+    <div style="margin-bottom:0.75rem;display:flex;flex-direction:column;gap:0.4rem;">
+      <div class="filter-row" id="series-cat-row">
+        <span class="filter-label">カテゴリ：</span>
+      </div>
+      <div class="filter-row" style="margin-bottom:0;">
+        <span class="filter-label">状態：</span>
+        <button class="filter-btn active series-status-btn" data-status="all">すべて</button>
+        <button class="filter-btn series-status-btn" data-status="completed">完結済み</button>
+        <button class="filter-btn series-status-btn" data-status="ongoing">投稿中</button>
+        <span class="filter-divider"></span>
+        <span class="filter-label">他チャンネル：</span>
+        <button class="filter-btn active toggle-btn" id="series-external-toggle" aria-pressed="true">表示</button>
+      </div>
+    </div>
+    <div id="series-container"></div>
+  </div>
+
+  <!-- カテゴリ・検索ビュー -->
+  <div id="view-search">
+    <!-- フィルターカード -->
+    <div class="card card-sm" style="margin-bottom:0.6rem;">
+      <div class="filter-row" id="cat-filter-row">
+        <span class="filter-label">カテゴリ：</span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">規模：</span>
+        <button class="filter-btn active scale-filter-btn" data-scale="">すべて</button>
+        <button class="filter-btn scale-filter-btn" data-scale="small">小</button>
+        <button class="filter-btn scale-filter-btn" data-scale="medium">中</button>
+        <button class="filter-btn scale-filter-btn" data-scale="large">大</button>
+        <span class="filter-divider"></span>
+        <span class="filter-label">期間：</span>
+        <input class="input" id="date-from" type="date" style="width:auto;">
+        <span class="text-muted">〜</span>
+        <input class="input" id="date-to" type="date" style="width:auto;">
+        <span class="filter-divider"></span>
+        <span class="filter-label">他チャンネル：</span>
+        <button class="filter-btn active toggle-btn" id="search-external-toggle" aria-pressed="true">表示</button>
+      </div>
+      <div class="filter-row" style="margin-bottom:0;">
+        <span class="filter-label">キーワード：</span>
+        <input class="input" id="search-q" type="text" placeholder="タイトル・概要で検索…" style="max-width:260px;">
+        <button class="filter-btn" onclick="resetSearch()" style="margin-left:0.25rem;">条件をリセット</button>
+      </div>
+    </div>
+    <!-- コントロールバー -->
+    <div class="flex items-center justify-between mb-md" style="flex-wrap:wrap;gap:0.5rem;">
+      <span class="text-muted text-sm" id="search-count">0件</span>
+      <div class="flex items-center" style="gap:0.35rem;flex-wrap:wrap;">
+        <button class="filter-btn active sort-btn" data-sort="desc">新しい順</button>
+        <button class="filter-btn sort-btn" data-sort="asc">古い順</button>
+        <span style="width:1px;height:1.1rem;background:var(--bg-border);flex-shrink:0;display:inline-block;"></span>
+        <button class="filter-btn active view-size-btn" data-size="large" title="大（グリッド）">⊞</button>
+        <button class="filter-btn view-size-btn" data-size="small" title="小（6列）">⊟</button>
+      </div>
+    </div>
+    <div class="video-grid" id="search-results"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  © Vapour Aeon — All rights reserved.
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/videos.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>他コンテンツ - VAE Official</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=291e2ce0d5">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img class="site-logo-img" src="assets/img/logo.png" alt="Vapour Aeon"></a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="videos.html">動画・配信</a>
+      <a href="contents.html">他コンテンツ</a>
+      <a href="profile.html">プロフィール</a>
+      <a href="guidelines.html">ガイドライン</a>
+      <a href="dict/index.html">辞書</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="page-header" data-show-updated>
+    <p class="page-kicker">Other Contents</p>
+    <h1 class="page-heading">他コンテンツ</h1>
+    <p class="page-lead">YouTube以外の制作物</p>
+  </div>
+
+  <div class="tabs" id="cat-tabs"></div>
+  <div class="content-grid" id="content-grid"></div>
+  <div id="content-subsections"></div>
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer class="site-footer">
+  © Vapour Aeon — All rights reserved.
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script>
+let allItems = [];
+let categories = [];
+let currentCat = null;
+
+function cardHtml(item, small) {
+  const cardClass = small ? 'content-card-sub' : 'content-card';
+  const thumbHtml = item.thumbnail
+    ? `<img class="content-thumb" src="${item.thumbnail}" alt="${item.title}" loading="lazy">`
+    : `<div class="content-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.8rem;">${item.title}</div>`;
+  const bodyHtml = `
+      <div class="content-body">
+        <div class="content-title">${item.title}</div>
+        ${item.description ? `<div class="content-desc">${item.description}</div>` : ''}
+      </div>`;
+
+  // static: ホバーに反応するだけで、リンクも拡大表示もしないカード（このサイト自身の紹介など）
+  if (item.static) {
+    return `<div class="${cardClass} content-card-static">${thumbHtml}${bodyHtml}</div>`;
+  }
+  if (item.url) {
+    return `<a class="${cardClass}" href="${item.url}" target="_blank" rel="noopener">${thumbHtml}${bodyHtml}</a>`;
+  }
+  if (item.thumbnail) {
+    return `<div class="${cardClass} content-card-zoom" data-thumb="${item.thumbnail}" data-title="${item.title}" onclick="openLightbox(this)">${thumbHtml}${bodyHtml}</div>`;
+  }
+  return `<div class="${cardClass}">${thumbHtml}${bodyHtml}</div>`;
+}
+
+function openLightbox(el) {
+  const img = document.getElementById('lightbox-img');
+  img.src = el.dataset.thumb;
+  img.alt = el.dataset.title || '';
+  document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.getElementById('lightbox-img').src = '';
+}
+
+function renderItems() {
+  const grid = document.getElementById('content-grid');
+  const sub = document.getElementById('content-subsections');
+  const mainItems = currentCat ? allItems.filter(i => i.category === currentCat) : allItems;
+  const childCats = currentCat ? categories.filter(c => c.parent === currentCat) : [];
+
+  grid.innerHTML = mainItems.length
+    ? mainItems.map(item => cardHtml(item, false)).join('')
+    : (childCats.length ? '' : '<p style="color:var(--text-muted)">コンテンツはまだありません。</p>');
+
+  sub.innerHTML = childCats.map(cat => {
+    const items = allItems.filter(i => i.category === cat.id);
+    if (!items.length) return '';
+    return `
+      <div class="content-subsection">
+        <div class="content-subsection-title">${cat.label}</div>
+        <div class="content-grid-sub">${items.map(item => cardHtml(item, true)).join('')}</div>
+      </div>`;
+  }).join('');
+}
+
+function switchCat(id) {
+  currentCat = id;
+  document.querySelectorAll('#cat-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === id));
+  renderItems();
+}
+
+fetch('data/contents.json').then(r => r.json()).then(data => {
+  categories = data.categories || [];
+  allItems = data.items || [];
+
+  const topCats = categories.filter(c => !c.parent);
+  const tabs = document.getElementById('cat-tabs');
+  tabs.innerHTML = topCats.map((c, i) =>
+    `<button class="tab-btn${i===0?' active':''}" data-cat="${c.id}" onclick="switchCat('${c.id}')">${c.label}</button>`
+  ).join('');
+
+  if (topCats.length) switchCat(topCats[0].id);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>
+
+

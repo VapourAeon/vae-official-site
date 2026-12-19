@@ -1,0 +1,176 @@
+{
+  "categories": [
+    {
+      "id": "games",
+      "label": "ゲーム"
+    },
+    {
+      "id": "tools",
+      "label": "ツール/サイト"
+    },
+    {
+      "id": "tools_private",
+      "label": "非公開(自分用)",
+      "parent": "tools"
+    },
+    {
+      "id": "illustrations",
+      "label": "イラスト"
+    },
+    {
+      "id": "items",
+      "label": "グッズ"
+    },
+    {
+      "id": "note",
+      "label": "note"
+    }
+  ],
+  "items": [
+    {
+      "id": "c18",
+      "title": "VAE Official",
+      "category": "tools",
+      "url": "",
+      "thumbnail": "assets/img/uploads/1796627879282.png",
+      "description": "ヴェイパー・エイオンの公式サイト(ここ)",
+      "static": true
+    },
+    {
+      "id": "c10",
+      "title": "なんらかクリッカー",
+      "category": "games",
+      "url": "https://unityroom.com/games/nanraka-clicker",
+      "thumbnail": "assets/img/uploads/1783137704004.png",
+      "description": "なんらかを増やすゲーム"
+    },
+    {
+      "id": "c2",
+      "title": "雨見散歩",
+      "category": "games",
+      "url": "https://www.youtube.com/watch?v=DbdQ_Yih2Ak",
+      "thumbnail": "assets/img/uploads/1783137721860.jpg",
+      "description": "四季折々のフィールドを探索して花々を探す、まったり散歩ゲーム"
+    },
+    {
+      "id": "c9",
+      "title": "Verbal Aeon's Epiphany - 内的思考集積データベース",
+      "category": "tools",
+      "url": "https://verbalaeonsepiphany.web.app/",
+      "thumbnail": "assets/img/uploads/1782804625019.png",
+      "description": "\"独り言\"の置き場所となる、私専用の内的思考集積データベース+Webアプリケーション"
+    },
+    {
+      "id": "c5",
+      "title": "ヴェイパー・エイオン五周年記念グッズ",
+      "category": "items",
+      "url": "https://vapour-aeon.booth.pm/item_lists/8bNT3YRG",
+      "thumbnail": "assets/img/uploads/1782804692206.png",
+      "description": "活動五周年を記念して公開されたグッズ"
+    },
+    {
+      "id": "c16",
+      "title": "おてがる大喜利ルーム",
+      "category": "tools",
+      "url": "https://vapouraeon.github.io/BIG_GIRI/",
+      "thumbnail": "assets/img/uploads/1787981813718.png",
+      "description": "サーバーレス・P2P同期の大喜利用簡単ツール"
+    },
+    {
+      "id": "c7",
+      "title": "試金、百眼、中央のエイオン",
+      "category": "illustrations",
+      "url": "https://www.pixiv.net/artworks/147893383",
+      "thumbnail": "assets/img/uploads/1783137823526.jpg",
+      "description": "五周年記念グッズ用のイラスト"
+    },
+    {
+      "id": "c8",
+      "title": "AIに全力で押韻を教えてラップバトルしてみた",
+      "category": "note",
+      "url": "https://note.com/vapour_aeon/n/n100e7eea1f23",
+      "thumbnail": "assets/img/uploads/1783137844326.jpg",
+      "description": "同名動画( https://www.youtube.com/watch?v=RulNOfU4oX0 )の解説記事"
+    },
+    {
+      "id": "c11",
+      "title": "Simple WebP to PNG Converter",
+      "category": "tools",
+      "url": "https://vapouraeon.github.io/simple_webp2png/",
+      "thumbnail": "assets/img/uploads/1782804603759.png",
+      "description": "webp画像をpng形式に変換する、安全でシンプルな画像変換ツール"
+    },
+    {
+      "id": "c3",
+      "title": "RotationRoom",
+      "category": "games",
+      "url": "https://vapour-aeon.booth.pm/items/4324412",
+      "thumbnail": "assets/img/uploads/1783137736508.png",
+      "description": "頭も部屋もフル回転、論理とひらめきの個性派パズルゲーム"
+    },
+    {
+      "id": "c6",
+      "title": "Cross Connect Content Calendar",
+      "category": "tools",
+      "url": "https://vapouraeon.github.io/CrossConnectContentCalendar/",
+      "thumbnail": "assets/img/uploads/1783137770560.png",
+      "description": "VAE_CompactContentsCalendarのWebアプリ版"
+    },
+    {
+      "id": "c12",
+      "title": "ヴェイパー・エイオン 五年間の歩み",
+      "category": "tools",
+      "url": "https://vapouraeon.github.io/VapourAeon5thAnniversary/",
+      "thumbnail": "assets/img/uploads/1782806254584.png",
+      "description": "活動五周年を記念して公開された特設サイト"
+    },
+    {
+      "id": "c13",
+      "title": "Elden Cutter",
+      "category": "tools_private",
+      "url": "",
+      "thumbnail": "assets/img/uploads/1783488343437.jpg",
+      "description": "ELDEN RING配信のアーカイブから死亡シーンを自動で抽出する、切り抜き動画制作補助ツール"
+    },
+    {
+      "id": "c14",
+      "title": "無法陣オーバーレイCSSメーカー",
+      "category": "tools_private",
+      "url": "",
+      "thumbnail": "assets/img/uploads/1783488423680.jpg",
+      "description": "コラボ配信時、Discordと連携する立ち絵表示の設定を補助するツール"
+    },
+    {
+      "id": "c15",
+      "title": "FaceAddText",
+      "category": "tools_private",
+      "url": "",
+      "thumbnail": "assets/img/uploads/1783488702301.png",
+      "description": "「架空人間シリーズ」の企画配信に使う顔画像の左上に、自動的にアルファベットを描画して保存するツール"
+    },
+    {
+      "id": "c4",
+      "title": "VAE_CompactContentsCalendar",
+      "category": "tools",
+      "url": "https://vapour-aeon.booth.pm/items/6617120",
+      "thumbnail": "assets/img/uploads/1783137786586.png",
+      "description": "動画投稿者や配信者がコンテンツ関連のタスク・スケジュールを管理するアプリケーション"
+    },
+    {
+      "id": "c17",
+      "title": "RealtimeAA",
+      "category": "tools_private",
+      "url": "",
+      "thumbnail": "assets/img/uploads/1796627047140.png",
+      "description": "アスキーアートお嬢様の姿や、アスキーアートに変換されたゲーム画面等のグラフィック要素を配置・調整・表示するツール"
+    },
+    {
+      "id": "c1",
+      "title": "VAE_VisualEffects",
+      "category": "tools",
+      "url": "https://vapour-aeon.booth.pm/items/3958632",
+      "thumbnail": "assets/img/uploads/1783137805040.jpg",
+      "description": "mp3ファイルを読み込むと、それを再生しつつなんか良い感じの映像を生成するアプリケーション"
+    }
+  ]
+}

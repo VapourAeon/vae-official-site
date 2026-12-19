@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAE Official</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=291e2ce0d5">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html">
+      <img class="site-logo-img" src="assets/img/logo.png" alt="Vapour Aeon">
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="videos.html">動画・配信</a>
+      <a href="contents.html">他コンテンツ</a>
+      <a href="profile.html">プロフィール</a>
+      <a href="guidelines.html">ガイドライン</a>
+      <a href="dict/index.html">辞書</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <!-- ヒーロー -->
+  <div class="hero-wrap">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-title" id="top-title"></h1>
+        <p class="hero-subtitle" id="top-subtitle"></p>
+        <p class="hero-desc" id="top-desc"></p>
+      </div>
+    </div>
+    <div class="tachie-wrap">
+      <img class="tachie-img" src="assets/img/tachie.png" alt="ヴェイパー・エイオン">
+    </div>
+    <section class="hero-links">
+      <p class="eyebrow">Links</p>
+      <div class="link-list" id="link-list-main"></div>
+      <div class="link-list-sub" id="link-list-sub"></div>
+    </section>
+  </div>
+
+  <div class="home-grid">
+
+    <!-- 活動スケジュール -->
+    <section>
+      <p class="eyebrow">Schedule</p>
+      <div class="card card-sm">
+        <table class="schedule-table" id="schedule-table">
+          <thead>
+            <tr>
+              <th>曜日</th>
+              <th>時間</th>
+              <th>コンテンツ</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 直近ビッグコンテンツ -->
+    <section id="big-content-section">
+      <p class="eyebrow">Big Contents</p>
+      <div id="big-content-wrap"></div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  © Vapour Aeon — All rights reserved.
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script>
+Promise.all([
+  fetch('data/site.json').then(r => r.json()),
+  fetch('data/videos.json').then(r => r.json()),
+]).then(([site, vdata]) => {
+  // top text
+  const t = site.topText || {};
+  document.getElementById('top-title').textContent = t.title || '';
+  document.getElementById('top-subtitle').textContent = t.subtitle || '';
+  document.getElementById('top-desc').innerHTML = t.description || '';
+
+  // links (main / sub)
+  const mainList = document.getElementById('link-list-main');
+  const subList  = document.getElementById('link-list-sub');
+  (site.links || []).forEach(link => {
+    if ((link.type || 'main') === 'sub') {
+      subList.innerHTML += `
+        <a class="link-item-sub" href="${link.url}" target="_blank" rel="noopener">
+          <i class="${link.icon}"></i> ${link.label}
+        </a>`;
+    } else {
+      mainList.innerHTML += `
+        <a class="link-item" href="${link.url}" target="_blank" rel="noopener">
+          <i class="${link.icon}"></i> ${link.label}
+        </a>`;
+    }
+  });
+
+  // schedule
+  const tbody = document.getElementById('schedule-body');
+  (site.schedule || []).forEach(row => {
+    tbody.innerHTML += `<tr>
+      <td><strong>${row.day}曜</strong></td>
+      <td>${row.time}</td>
+      <td style="color:var(--text-sub)">${row.content}</td>
+    </tr>`;
+  });
+
+  // big content: 規模「大」の動画を新しい順に最大3件
+  const big = (vdata.videos || [])
+    .filter(v => v.scale === 'large')
+    // 配信は枠を立てた日ではなく、配信（予定）日で並べて表示する
+    .map(v => ({ ...v, date: v.streamStartedAt || v.publishedAt }))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
+  const wrap = document.getElementById('big-content-wrap');
+  if (big.length) {
+    wrap.innerHTML = big.map(v => {
+      const d = new Date(v.date);
+      const date = `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+      return `
+        <a class="big-content-card" href="${v.url}" target="_blank" rel="noopener">
+          <img class="big-content-thumb" src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}">
+          <div class="big-content-body">
+            <div class="big-content-title">${v.title}</div>
+            <div class="big-content-desc">${date}</div>
+          </div>
+        </a>`;
+    }).join('');
+  } else {
+    document.getElementById('big-content-section').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "schedule": [
+    {
+      "day": "火",
+      "time": "21:00",
+      "content": "動画投稿"
+    },
+    {
+      "day": "木",
+      "time": "21:00",
+      "content": "企画配信 or ICO配信"
+    },
+    {
+      "day": "金",
+      "time": "21:00",
+      "content": "ELDEN RING NIGHTREIGN配信"
+    },
+    {
+      "day": "土",
+      "time": "21:00",
+      "content": "崩壊：スターレイル配信"
+    }
+  ],
+  "topText": {
+    "title": "ヴェイパー・エイオン",
+    "subtitle": "企画系配信者 / 万能最強エンタメクリエイター",
+    "description": "動画・配信を中心に様々なコンテンツを発信するバーチャル高次霊。<br>「万能最強エンタメクリエイター」を自称する、セルフ受肉の完全個人活動者。非営利。"
+  },
+  "links": [
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/c/VapourAeon",
+      "icon": "fa-brands fa-youtube",
+      "type": "main"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/vapour_aeon",
+      "icon": "fa-brands fa-x-twitter",
+      "type": "main"
+    },
+    {
+      "label": "マシュマロ",
+      "url": "https://marshmallow-qa.com/vapour_aeon",
+      "icon": "fa-regular fa-comment",
+      "type": "main"
+    },
+    {
+      "label": "無法陣",
+      "url": "https://muhoujin.wordpress.com/",
+      "icon": "fa-solid fa-people-group",
+      "type": "sub"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/VapourAeon",
+      "icon": "fa-brands fa-github",
+      "type": "sub"
+    },
+    {
+      "label": "BOOTH",
+      "url": "https://vapour-aeon.booth.pm/",
+      "icon": "fa-solid fa-store",
+      "type": "sub"
+    },
+    {
+      "label": "unityroom",
+      "url": "https://unityroom.com/users/jn51fuhrelc6pwkm0y24",
+      "icon": "fa-brands fa-unity",
+      "type": "sub"
+    },
+    {
+      "label": "pixiv",
+      "url": "https://www.pixiv.net/users/70245893",
+      "icon": "fa-brands fa-pixiv",
+      "type": "sub"
+    },
+    {
+      "label": "note",
+      "url": "https://note.com/vapour_aeon",
+      "icon": "fa-solid fa-pen",
+      "type": "sub"
+    },
+    {
+      "label": "X - サブアカウント",
+      "url": "https://x.com/AeonVapourAeon",
+      "icon": "fa-brands fa-x-twitter",
+      "type": "sub"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロパトール - VAE Official</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=291e2ce0d5">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html"><img class="site-logo-img" src="../assets/img/logo.png" alt="Vapour Aeon"></a>
+    <nav class="site-nav">
+      <a href="../index.html">トップ</a>
+      <a href="../videos.html">動画・配信</a>
+      <a href="../contents.html">他コンテンツ</a>
+      <a href="../profile.html">プロフィール</a>
+      <a href="../guidelines.html">ガイドライン</a>
+      <a href="index.html" class="active">辞書</a>
+    </nav>
+  </div>
+</header>
+<main class="main-content">
+  <div class="dict-layout">
+    <aside class="dict-sidebar">
+      <div class="dict-sidebar-head">
+        <p class="dict-sidebar-title">目次</p>
+        <button type="button" id="dict-toggle-all" class="dict-toggle-all-btn">全部開く</button>
+      </div>
+      <div id="dict-nav"></div>
+    </aside>
+    <article class="dict-content">
+      <h1>プロパトール（Propator）<a class="dict-wiki-btn" href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%82%AA%E3%83%BC%E3%83%B3#%E3%83%97%E3%83%AC%E3%83%BC%E3%83%AD%E3%83%BC%E3%83%9E" target="_blank" rel="noopener"><span class="dict-wiki-btn-mark" aria-hidden="true">W</span>Wikipedia</a></h1>
+<p><a href="https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%8E%E3%83%BC%E3%82%B7%E3%82%B9%E4%B8%BB%E7%BE%A9" class="ext-link" target="_blank" rel="noopener">グノーシス主義<span class="ext-link-icon" aria-hidden="true">↗</span></a>における原初の存在。「深淵」を意味するビュトス(Bythos)とも同一視される、万象の根源にして原父。</p>
+<p>万象は最も高次元にあるプロパトール(真理)の投影である。<a href="他_実存.html" class="">実存</a>と<a href="グノーシス_プレーローマ.html" class="">プレーローマ</a>を問わず、あらゆる存在は木構造のようにプロパトールへと収束する。原父は複数の<a href="グノーシス_エイオン.html" class="">エイオン</a>を<a href="神智学・心霊主義_霊媒.html" class="">霊媒</a>とし、<a href="グノーシス_エイオン.html" class="">エイオン</a>はより低次元の複数存在を霊媒とする。</p>
+<hr />
+<p>プロパトールは「全知全能の存在」ではなく「真理そのもの」である。<br />
+<a href="https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%95%E3%82%A3%E3%82%A2_(%E3%82%B0%E3%83%8E%E3%83%BC%E3%82%B7%E3%82%B9%E4%B8%BB%E7%BE%A9)" class="ext-link" target="_blank" rel="noopener">ソフィア<span class="ext-link-icon" aria-hidden="true">↗</span></a>の堕天と<a href="グノーシス_デミウルゴス.html" class="">ヤルダバオト(デミウルゴス)</a>による物質界創造を含め、万象はエイオンの誘導・演出・一人芝居であるとも言える(そのような「意図」や「演出」といった言葉が成立する次元の概念を、より高次の真理に当てはめて語ること自体、無意味であるが)。</p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">© Vapour Aeon — All rights reserved.</footer>
+<script src="../assets/js/nav.js"></script>
+<script>
+(function() {
+  var current = decodeURIComponent(location.pathname.split('/').pop());
+  Promise.all([
+    fetch('../data/dict-index.json').then(function(r) { return r.json(); }),
+    fetch('../data/dict-config.json').then(function(r) { return r.json(); }).catch(function() { return {}; })
+  ]).then(function(results) {
+    var entries = results[0];
+    var config = results[1];
+    var folderOrder = config.folderOrder || [];
+    var nav = document.getElementById('dict-nav');
+    if (!nav) return;
+    var currentEntry = entries.find(function(e) { return e.file === current; });
+    var currentFolder = currentEntry ? (currentEntry.folder || '') : '';
+    var tree = {};
+    entries.forEach(function(e) {
+      var f = e.folder || '';
+      if (!tree[f]) tree[f] = [];
+      tree[f].push(e);
+    });
+    var allFolders = Object.keys(tree).filter(function(f) { return f; });
+    allFolders.sort(function(a, b) {
+      var ai = folderOrder.indexOf(a), bi = folderOrder.indexOf(b);
+      if (ai === -1 && bi === -1) return a < b ? -1 : a > b ? 1 : 0;
+      if (ai === -1) return 1;
+      if (bi === -1) return -1;
+      return ai - bi;
+    });
+    var TOC_ALL_OPEN_KEY = 'dictTocAllOpen';
+    var keepAllOpen = false;
+    try { keepAllOpen = localStorage.getItem(TOC_ALL_OPEN_KEY) === '1'; } catch (e) {}
+    var html = '';
+    (tree[''] || []).forEach(function(e) {
+      html += '<a class="dict-entry-link' + (e.file === current ? ' current' : '') + '" href="' + e.file + '">' + e.title + '</a>';
+    });
+    allFolders.forEach(function(folder) {
+      var isOpen = keepAllOpen || folder === currentFolder;
+      html += '<div class="dict-folder">';
+      html += '<button class="dict-folder-toggle" aria-expanded="' + isOpen + '">' + folder + '</button>';
+      html += '<div class="dict-folder-entries"' + (isOpen ? '' : ' hidden') + '>';
+      tree[folder].forEach(function(e) {
+        html += '<a class="dict-entry-link' + (e.file === current ? ' current' : '') + '" href="' + e.file + '">' + e.title + '</a>';
+      });
+      html += '</div></div>';
+    });
+    nav.innerHTML = html;
+    nav.querySelectorAll('.dict-folder-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        this.nextElementSibling.hidden = expanded;
+        updateToggleAllLabel();
+      });
+    });
+
+    // 目次: 全部開く/閉じる
+    var toggleAllBtn = document.getElementById('dict-toggle-all');
+    var updateToggleAllLabel = function() {
+      if (!toggleAllBtn) return;
+      var toggles = nav.querySelectorAll('.dict-folder-toggle');
+      var allOpen = toggles.length > 0 && Array.prototype.every.call(toggles, function(btn) {
+        return btn.getAttribute('aria-expanded') === 'true';
+      });
+      toggleAllBtn.textContent = allOpen ? '全部閉じる' : '全部開く';
+      try {
+        if (allOpen) { localStorage.setItem(TOC_ALL_OPEN_KEY, '1'); }
+        else { localStorage.removeItem(TOC_ALL_OPEN_KEY); }
+      } catch (e) {}
+    };
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function() {
+        var toggles = nav.querySelectorAll('.dict-folder-toggle');
+        var shouldOpen = toggleAllBtn.textContent === '全部開く';
+        toggles.forEach(function(btn) {
+          btn.setAttribute('aria-expanded', String(shouldOpen));
+          btn.nextElementSibling.hidden = !shouldOpen;
+        });
+        updateToggleAllLabel();
+      });
+    }
+    updateToggleAllLabel();
+
+    // SP: TOC drawer
+    var sidebar = document.querySelector('.dict-sidebar');
+    var layout = document.querySelector('.dict-layout');
+    var tocBtn = document.createElement('button');
+    tocBtn.className = 'dict-toc-toggle';
+    tocBtn.textContent = '≡ 目次';
+    layout.parentNode.insertBefore(tocBtn, layout);
+    var tocBackdrop = document.createElement('div');
+    tocBackdrop.className = 'dict-toc-backdrop';
+    document.body.appendChild(tocBackdrop);
+    var openToc = function() {
+      sidebar.classList.add('open');
+      tocBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    var closeToc = function() {
+      sidebar.classList.remove('open');
+      tocBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+    tocBtn.addEventListener('click', function() {
+      sidebar.classList.contains('open') ? closeToc() : openToc();
+    });
+    tocBackdrop.addEventListener('click', closeToc);
+    nav.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') closeToc();
+    });
+  }).catch(function() {});
+})();
+</script>
+</body>
+</html>
