@@ -171,6 +171,14 @@
       "url": "https://vapour-aeon.booth.pm/items/3958632",
       "thumbnail": "assets/img/uploads/1783137805040.jpg",
       "description": "mp3ファイルを読み込むと、それを再生しつつなんか良い感じの映像を生成するアプリケーション"
+    },
+    {
+      "id": "c19",
+      "title": "キービジュアル",
+      "category": "illustrations",
+      "url": "https://www.pixiv.net/artworks/153424564",
+      "thumbnail": "assets/img/uploads/1797668331362.png",
+      "description": "六周年記念の活動用キービジュアル"
     }
   ]
 }
